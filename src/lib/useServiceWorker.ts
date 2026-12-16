@@ -57,11 +57,13 @@ export async function clearCache() {
 export async function getCacheSize() {
   if ('storage' in navigator && 'estimate' in navigator.storage) {
     const estimate = await navigator.storage.estimate();
-    return {
-      usage: estimate.usage,
-      quota: estimate.quota,
-      percentUsed: (estimate.usage / estimate.quota) * 100,
-    };
+    if (estimate.usage !== undefined && estimate.quota !== undefined) {
+      return {
+        usage: estimate.usage,
+        quota: estimate.quota,
+        percentUsed: (estimate.usage / estimate.quota) * 100,
+      };
+    }
   }
   return null;
 }
