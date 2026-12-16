@@ -1,0 +1,100 @@
+.planet { --period:14s; animation:arrive .55s backwards, float 6.5s ease-in-out var(--delay) infinite alternate }
+.planet1 { --period:16.3s; animation-duration:.55s,5.9s }
+.planet2 { --period:18.6s; animation-duration:.55s,7.7s }
+.planet3 { --period:20.9s; animation-duration:.55s,7s }
+.planet4 { --period:23.2s; animation-duration:.55s,6.8s }
+.planet5 { --period:25s; animation-duration:.55s,8s }
+.satellite,.flare { position:absolute; pointer-events:none }
+.satellite { inset:-13%; animation:spin var(--period) linear infinite; animation-delay:var(--delay) }
+.satellite:after { content:''; position:absolute; top:47%; left:0; width:7%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 26% 25%,white,var(--tone) 35%,black 80%); box-shadow:0 0 8px var(--tone) }
+.flare { left:-12%; width:55%; height:2px; top:15%; background:linear-gradient(90deg,transparent,#fff,transparent); box-shadow:0 0 12px var(--tone); animation:flash 3s ease-in-out var(--delay) infinite }
+.flare:before { content:''; position:absolute; inset:-8px 47%; background:radial-gradient(ellipse,white,transparent 65%) }
+.planet strong:after { content:' →'; color:var(--tone); animation:flash 4s var(--delay) infinite }
+.orb svg { animation:clouds 35s ease-in-out infinite alternate }
+.copy :is(.eyebrow,p,.action,.secondary) { animation:arrive .7s .4s backwards }
+.dropdown,dialog[open]:not(.film) { animation:arrive .3s backwards }
+@keyframes clouds { to { transform:rotate(20deg) scale(1.36) translateX(9%) } }
+@keyframes spin { to { transform:rotate(360deg) } }
+@keyframes flash { 0%,100% {opacity:.12} 50% {opacity:1} }
+@keyframes arrive { from { opacity:0; translate:0 24px } }
+@keyframes wipe { from { clip-path:inset(0 0 100% 0) } to { clip-path:inset(0) } }
+@supports (animation-timeline:view()) {
+  .future,.sequence,.block-section.paper:not(#team) { animation:wipe linear both; animation-timeline:view(); animation-range:entry 0% entry 40% }
+  .hero .copy { animation:retreat linear both; animation-timeline:view(); animation-range:exit 0% exit 90% }
+}
+@keyframes retreat { to { opacity:0; translate:0 15vh; filter:blur(6px) } }
+.future h2>span:last-child { color:transparent; -webkit-text-stroke:1.5px #fff }
+.oracle { width:min(82vw,430px); margin:30px auto 48px; position:relative; padding:14px 0 72px }
+.oracle>i { position:absolute; bottom:14%; width:3px; height:3px; border-radius:50%; background:#b9ffff; box-shadow:0 0 8px #fff; animation:rise 3.8s linear infinite; pointer-events:none }
+@keyframes rise { 0% {opacity:0} 30% {opacity:1} 100% {opacity:0; transform:translate(32px,-340px)} }
+.crystal { position:relative; margin:auto; overflow:hidden; isolation:isolate; animation-duration:6.5s; z-index:1 }
+.vortex,.vortex:after { position:absolute; inset:2%; border-radius:50%; background:repeating-conic-gradient(from 10deg,#b887ff00 0deg,#9b74ff55 18deg,#6beeff4d 26deg,transparent 58deg); filter:blur(12px); animation:spin 20s linear infinite; z-index:-1 }
+.vortex:after { content:''; inset:12%; animation:spin 13s linear reverse infinite }
+.eye { display:grid; place-items:center; margin:auto; animation:lid 7s infinite }
+.eye i { aspect-ratio:1; border-radius:50%; animation:look 9s infinite }
+@keyframes look { 20%,70% {translate:0} 32%,41% {translate:18% -18%} 82%,92% {translate:-16% 16%} }
+.crystal strong { position:absolute; bottom:16%; left:0; right:0; font-size:11px; letter-spacing:.28em; animation:flash 2.4s infinite }
+.platform { position:absolute; left:12%; right:12%; bottom:0; height:16%; border-radius:50%; border:2px solid #99ecff; box-shadow:0 0 25px #87b6ff,inset 0 0 30px #8d4fff; background:radial-gradient(ellipse,#c1ffff9c,transparent 65%); animation:breathe 3.4s ease-in-out infinite alternate }
+.platform:before { content:''; position:absolute; inset:0; mask:radial-gradient(ellipse,transparent 56%,black 58%,black 62%,transparent 64%); animation:platform 28s linear infinite; border-radius:50% }
+@property --angle { syntax:'<angle>'; inherits:false; initial-value:0deg }
+.platform:before { background:repeating-conic-gradient(from var(--angle),#9dffff 0 1deg,transparent 1deg 8deg) }
+@keyframes platform { to { --angle:360deg } }
+@keyframes breathe { to { filter:brightness(1.6); scale:1.05 } }
+.photo { display:block; width:fit-content; margin:24px auto 0; cursor:pointer; color:#bbaadd; text-transform:uppercase; font-size:11px; letter-spacing:.13em }
+.photo:is(:hover,:focus-within) { color:white; text-decoration:underline }
+.film { width:100%; height:100%; max-width:none; max-height:none; background:radial-gradient(ellipse at center,#36155d,#050111 70%); border:0; border-radius:0; isolation:isolate }
+.film[open] { display:grid; grid-template-rows:auto auto 1fr auto; padding:3vw 5vw; text-align:center }
+.film-bar,.chapters { display:flex; align-items:center; justify-content:space-between; gap:8px; letter-spacing:.14em; font-size:12px }
+.film-bar button { font-size:34px; width:44px }
+.chapters button { flex:1; padding:14px 0; background:linear-gradient(#fff3,#fff3) center/100% 3px no-repeat }
+.chapters i { display:block; height:3px; background:var(--lime); transition:width .35s }
+.frame { align-self:center; text-transform:uppercase }
+.frame h2 { font-size:clamp(42px,13vw,20vh); margin:0; overflow-wrap:anywhere }
+.frame p { font:italic 300 min(8vw,11vh) var(--serif); color:var(--lime) }
+.frame img { width:min(24vw,21vh); aspect-ratio:1; object-fit:cover; border-radius:50%; margin:0 auto 25px; box-shadow:0 0 50px #a2f9 }
+.film .controls { justify-content:center }
+.controls :disabled { opacity:.35 }
+#team:before { content:''; position:absolute; width:28vw; aspect-ratio:1; z-index:-1; left:-7%; top:10%; background:#bfff0060; border-radius:65% 35% 38% 62%; animation:morph 14s ease-in-out alternate infinite }
+@keyframes morph { to { border-radius:28% 72% 81% 19%; rotate:75deg; translate:25% -20% } }
+.runway { height:140px; overflow:hidden }
+.rover { display:block; width:132px; animation:walk 18s linear infinite; color:black; text-align:center }
+.rover:hover { animation-play-state:paused }
+.rover strong { display:block; background:var(--lime); font-size:11px; border:2px solid; padding:5px; border-radius:20px; margin-bottom:6px; animation:bob .9s ease-in-out infinite alternate }
+.leg,.wag { transform-box:fill-box; transform-origin:top; animation:step .38s ease-in-out infinite alternate }
+.leg:nth-child(even) { animation-direction:alternate-reverse }
+.wag { transform-origin:right; animation-duration:.2s }
+.signal,.glint,.front small { animation:flash 2.5s infinite }
+@keyframes step { from {rotate:-22deg} to {rotate:22deg} }
+@keyframes walk { from {transform:translateX(-100%)} to {transform:translateX(100vw)} }
+@keyframes bob { to {translate:0 5px} }
+.front { overflow:hidden }
+.sequence { text-align:center; background:#030305 }
+.launch { position:relative; max-width:980px; margin:80px auto 0; text-align:left }
+.track,.launch:before { position:absolute; inset:0 auto 0 50%; width:2px; background:var(--lime); transform-origin:top; box-shadow:0 0 16px #bfff0080 }
+.launch:before { content:''; opacity:.15 }
+.launch article { position:relative; border:1px solid #fff2; border-radius:22px; background:#101014; width:44%; padding:30px; margin-bottom:18px }
+.launch article:nth-of-type(even) { margin-left:56% }
+.launch article:after { content:''; position:absolute; top:50%; left:calc(113.64% - 6px); width:14px; height:14px; border-radius:50%; background:var(--lime); box-shadow:0 0 22px var(--lime) }
+.launch article:nth-of-type(even):after { left:calc(-13.64% - 6px) }
+.launch small { margin-bottom:12px }
+.launch h3 { font-size:24px; font-weight:700; margin-bottom:8px }
+.launch p { color:#aaa }
+.mascot { position:absolute; left:0; bottom:-30px; width:23vw; z-index:-1; animation:float 5.2s ease-in-out infinite alternate }
+.seal { width:clamp(74px,9vw,140px); color:var(--lime); position:absolute; right:12%; bottom:17% }
+.seal text:first-of-type { transform-origin:center; animation:spin 16s linear infinite }
+@media(max-width:760px){
+  .metrics { grid-template-columns:repeat(2,1fr); font-size:13px }
+  .metrics b { font-size:9vw }
+  .launch article,.launch article:nth-of-type(even) { width:90%; margin-left:10% }
+  .launch article:after,.launch article:nth-of-type(even):after { left:calc(-11.11% - 6px) }
+  .track,.launch:before { left:0 }
+  #contact { padding-bottom:185px }
+  .mascot { width:140px; left:8% }
+  .seal { bottom:8% }
+  .future h2 { font-size:9vw }
+  .satellite:after { width:9% }
+}
+@media(prefers-reduced-motion:reduce){
+  .rover { margin:auto }
+  .sky:after { display:none }
+}
